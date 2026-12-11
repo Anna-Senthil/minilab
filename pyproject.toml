@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "boto3>=1.44.23",
+    "matplotlib>=3.11.2",
     "numpy>=2.5.5",
     "torch>=2.15",
     "wandb>=0.31.3",
