@@ -1,0 +1,27 @@
+# A SkyPilot task: which machine to rent, how to prepare it, what to run on it.
+name: smoke
+resources:
+  # No infra line: SkyPilot picks the cheapest enabled provider with this GPU.
+  # To force one, add a line here: infra: vast or infra: runpod
+  # One RTX 4090; change this line if none is available
+  accelerators: RTX4090:1
+# Copy this repo to ~/sky_workdir on the machine
+workdir: .
+# Values that must be supplied at launch (from .env); null means "required, not stored here"
+secrets:
+  WANDB_API_KEY: null
+  AWS_ACCESS_KEY_ID: null
+  AWS_SECRET_ACCESS_KEY: null
+  AWS_ENDPOINT_URL: null
+# Runs once when the machine is created: install uv, then the locked dependencies
+setup: |
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  export PATH="$HOME/.local/bin:$PATH"
+  uv sync
+# Runs on every launch: show the GPU, run the tests, run the smoke script, save runs/ to the bucket
+run: |
+  export PATH="$HOME/.local/bin:$PATH"
+  nvidia-smi
+  uv run pytest -q
+  uv run python smoke.py
+  uv run python -m infra.push_runs

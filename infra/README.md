@@ -9,3 +9,5 @@ Secrets live in `.env` at the repo root. It is git-ignored and loaded by direnv 
 To rotate a key: create the new one, replace the value in `.env`, run `direnv reload`, then delete the old key.
 
 `storage.py` exposes `push(path)` and `pull(key)` against the bucket named by `MINILAB_BUCKET` (default `minilab-data`).
+
+Provider API keys live outside the repo: Runpod in `~/.runpod`, Vast.ai in `~/.config/vastai/vast_api_key`. Both are also in the password manager.
