@@ -8,8 +8,10 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "boto3>=1.44.23",
     "numpy>=2.5.5",
     "torch>=2.15",
+    "wandb>=0.31.3",
 ]
 
 [project.scripts]
@@ -26,3 +28,6 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
